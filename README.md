@@ -7,6 +7,7 @@
 | № | Тема и краткий отчёт | Проект | Среда |
 |---|---|---|---|
 | 1 | [Генерация и визуализация облака 3D-точек](Lab1/README.md) | [RandomStars](Lab1/RandomStars.cbproj) | C++Builder 12, VCL, GLScene |
+| 2 | [Точечная модель звёздного каталога HYG в динамике](Lab2/README.md) | [HygViewer](Lab2/HygViewer.cbproj) | C++Builder 12, VCL, GLScene |
 
 ## Как устроен репозиторий
 
