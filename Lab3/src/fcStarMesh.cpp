@@ -18,47 +18,49 @@ __fastcall TFormMesh::TFormMesh(TComponent *owner): TForm(owner) {}
 static UnicodeString folder(){
     return ExpandFileName(ExtractFilePath(Application->ExeName)+L"..\\..\\data\\");
 }
-static TLabel *labelAt(TPanel *p,int y,UnicodeString text,int size=11,int color=0xEEDACB){
+static TLabel *labelAt(TPanel *p,int y,UnicodeString text,int size=16,int color=0xEEDACB){
     TLabel *l=new TLabel(p); l->Parent=p;
-    l->Left=20; l->Top=y; l->Font->Size=size;
+    l->Left=p->ScaleValue(20); l->Top=p->ScaleValue(y);
+    l->Font->Height=-p->ScaleValue(size);
     l->Font->Color=TColor(color); l->Caption=text; return l;
 }
 static TComboBox *combo(TPanel *p,int y){
     TComboBox *c=new TComboBox(p); c->Parent=p;
-    c->Style=csDropDownList; c->SetBounds(20,y,232,32); return c;
+    c->Style=csDropDownList; c->SetBounds(p->ScaleValue(20),p->ScaleValue(y),p->Width-2*p->ScaleValue(20),p->ScaleValue(38)); return c;
 }
 static void button(TPanel *p,int y,UnicodeString text,TNotifyEvent click){
     TButton *b=new TButton(p); b->Parent=p;
-    b->SetBounds(20,y,232,33); b->Caption=text; b->OnClick=click;
+    b->SetBounds(p->ScaleValue(20),p->ScaleValue(y),p->Width-2*p->ScaleValue(20),p->ScaleValue(38)); b->Caption=text; b->OnClick=click;
 }
 static const int sizes[]={1,5,20,50};
 void __fastcall TFormMesh::FormCreate(TObject *Sender){
     Caption=L"StarMesh   /   Окрестность Солнца";
-    Constraints->MinHeight=690; Constraints->MinWidth=860;
+    Constraints->MinHeight=ScaleValue(708); Constraints->MinWidth=ScaleValue(860);
     TPanel *p=new TPanel(this); p->Parent=this;
-    p->Align=alLeft; p->Width=272; p->BevelOuter=bvNone;
+    p->Align=alLeft; p->Width=ScaleValue(300);
+    p->Font->Height=-ScaleValue(16); p->BevelOuter=bvNone;
     p->ParentBackground=false; p->Color=TColor(RGB(18,30,49));
-    labelAt(p,13,L"StarMesh",19,clWhite);
-    labelAt(p,56,L"HYG    /    108 956 узлов",11);
-    labelAt(p,102,L"Область просмотра",10);
+    labelAt(p,16,L"StarMesh",26,clWhite);
+    labelAt(p,56,L"HYG    /    108 956 узлов",16);
+    labelAt(p,98,L"Область просмотра",16);
     scope=combo(p,127);
     scope->Items->Add(L"Солнце");
     for(int i=1;i<4;i++) scope->Items->Add(IntToStr(sizes[i])+L" ближайших ячеек");
     scope->ItemIndex=0;
-    labelAt(p,171,L"Отображение",10);
-    mode=combo(p,196);
+    labelAt(p,174,L"Отображение",16);
+    mode=combo(p,203);
     mode->Items->Add(L"Обе сетки"); mode->Items->Add(L"Только Делоне");
     mode->Items->Add(L"Только Вороной"); mode->Items->Add(L"Только звёзды");
     mode->ItemIndex=0;
-    labelAt(p,250,L"Делоне",14,RGB(94,187,255));
-    counts[0]=labelAt(p,282,L""); counts[1]=labelAt(p,306,L"");
-    labelAt(p,347,L"Вороной",14,RGB(255,185,76));
-    for(int i=2;i<5;i++) counts[i]=labelAt(p,380+24*(i-2),L"");
-    button(p,479,L"Исходный ракурс",home);
-    button(p,520,L"Открыть папку данных",files);
-    labelAt(p,578,L"ЛКМ    Вращение",10);
-    labelAt(p,602,L"Колесо    Масштаб",10);
-    labelAt(p,626,L"Крупная точка    Солнце",10,clWhite);
+    labelAt(p,251,L"Делоне",21,RGB(94,187,255));
+    counts[0]=labelAt(p,285,L""); counts[1]=labelAt(p,312,L"");
+    labelAt(p,351,L"Вороной",21,RGB(255,185,76));
+    for(int i=2;i<5;i++) counts[i]=labelAt(p,385+27*(i-2),L"");
+    button(p,483,L"Исходный ракурс",home);
+    button(p,530,L"Открыть папку данных",files);
+    labelAt(p,586,L"ЛКМ    Вращение",15);
+    labelAt(p,612,L"Колесо    Масштаб",15);
+    labelAt(p,638,L"Крупная точка    Солнце",15,clWhite);
     TGLScene *scene=new TGLScene(this);
     TGLDummyCube *center=(TGLDummyCube*)scene->Objects->AddNewChild(__classid(TGLDummyCube));
     for(int i=0;i<2;i++){

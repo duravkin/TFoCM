@@ -68,44 +68,47 @@ void TFormViewerHYG::readCatalog() {
         stars.push_back(s);
     }
 }
-static TLabel *labelAt(TPanel *panel,int y,UnicodeString text,int size=11) {
+static TLabel *labelAt(TPanel *panel,int y,UnicodeString text,int size=16) {
     TLabel *l=new TLabel(panel); l->Parent=panel;
-    l->Left=18; l->Top=y; l->Font->Size=size;
+    l->Left=panel->ScaleValue(20); l->Top=panel->ScaleValue(y);
+    l->Font->Height=-panel->ScaleValue(size);
     l->Font->Color=TColor(RGB(223,234,252)); l->Caption=text;
     return l;
 }
 static TButton *buttonAt(TPanel *panel,int y,UnicodeString text,TNotifyEvent click) {
     TButton *b=new TButton(panel); b->Parent=panel;
-    b->SetBounds(16,y,212,34); b->Caption=text; b->OnClick=click;
+    b->SetBounds(panel->ScaleValue(20),panel->ScaleValue(y),panel->Width-2*panel->ScaleValue(20),panel->ScaleValue(38)); b->Caption=text; b->OnClick=click;
     return b;
 }
 void __fastcall TFormViewerHYG::FormCreate(TObject *Sender) {
     Caption=L"HygViewer  •  Движение звёзд в окрестности Солнца";
-    Constraints->MinHeight=730; Constraints->MinWidth=860;
+    Constraints->MinHeight=ScaleValue(786); Constraints->MinWidth=ScaleValue(860);
     readCatalog();
     TPanel *panel=new TPanel(this); panel->Parent=this;
-    panel->Align=alLeft; panel->Width=244; panel->BevelOuter=bvNone;
+    panel->Align=alLeft; panel->Width=ScaleValue(294);
+    panel->Font->Height=-ScaleValue(16); panel->BevelOuter=bvNone;
     panel->ParentBackground=false; panel->Color=TColor(RGB(21,32,51));
-    labelAt(panel,12,L"Каталог HYG",17);
-    labelAt(panel,53,L"Ребро куба  1 000 св. лет");
-    labelAt(panel,85,UnicodeString(L"Записей   ")+IntToStr(lines->Count-1));
-    visible=labelAt(panel,110,L"");
-    buttonAt(panel,144,L"Открыть Stars.csv",showData);
-    epoch=labelAt(panel,197,L"",13);
+    labelAt(panel,16,L"Каталог HYG",25);
+    labelAt(panel,55,L"Ребро куба  1 000 св. лет");
+    labelAt(panel,86,UnicodeString(L"Записей   ")+IntToStr(lines->Count-1));
+    visible=labelAt(panel,112,L"");
+    buttonAt(panel,146,L"Открыть Stars.csv",showData);
+    epoch=labelAt(panel,203,L"",20);
     speed=new TComboBox(this); speed->Parent=panel;
-    speed->SetBounds(16,235,212,32); speed->Style=csDropDownList;
+    speed->SetBounds(ScaleValue(20),ScaleValue(240),panel->Width-2*ScaleValue(20),ScaleValue(34)); speed->Style=csDropDownList;
     for(int i=0;i<4;i++) speed->Items->Add(IntToStr(rates[i])+L" лет / с");
     speed->ItemIndex=1;
-    play=buttonAt(panel,276,L"Старт",toggle);
-    buttonAt(panel,316,L"Сброс времени",reset);
-    buttonAt(panel,356,L"Исходный ракурс",home);
-    labelAt(panel,409,L"Спектральные классы",12);
+    play=buttonAt(panel,282,L"Старт",toggle);
+    buttonAt(panel,328,L"Сброс времени",reset);
+    buttonAt(panel,374,L"Исходный ракурс",home);
+    labelAt(panel,430,L"Спектральные классы",19);
     const wchar_t *names[]={L"O   голубые",L"B   бело-голубые",L"A   белые",
         L"F   жёлто-белые",L"G   жёлтые",L"K   оранжевые",L"M   красные",L"—   нет данных"};
-    for(int i=0;i<8;i++) labelAt(panel,443+24*i,names[i])->Font->Color=
-        TColor(RGB(int(255*rgb[i][0]),int(255*rgb[i][1]),int(255*rgb[i][2])));
-    labelAt(panel,648,L"ЛКМ  ·  вращение",10);
-    labelAt(panel,669,L"Колесо  ·  масштаб",10);
+    for(int i=0;i<8;i++) labelAt(panel,466+26*i,names[i])->Font->Color=
+        i==0?TColor(RGB(109,165,255)):i==6?TColor(RGB(255,111,102)):
+        i==7?TColor(RGB(176,187,209)):TColor(RGB(int(255*rgb[i][0]),int(255*rgb[i][1]),int(255*rgb[i][2])));
+    labelAt(panel,690,L"ЛКМ  ·  вращение",15);
+    labelAt(panel,716,L"Колесо  ·  масштаб",15);
 
     TGLScene *scene=new TGLScene(this);
     TGLDummyCube *cube=(TGLDummyCube*)scene->Objects->AddNewChild(__classid(TGLDummyCube));
