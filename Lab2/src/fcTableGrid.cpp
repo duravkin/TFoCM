@@ -7,7 +7,7 @@
 TForm2 *Form2;
 __fastcall TForm2::TForm2(TComponent *owner): TForm(owner) {}
 
-void __fastcall TForm2::FormCreate(TObject*) {
+void __fastcall TForm2::FormCreate(TObject *Sender) {
     Caption=L"Stars.csv  •  Исходные данные HYG";
     TPanel *bar=new TPanel(this);
     bar->Parent=this; bar->Align=alTop; bar->Height=54;

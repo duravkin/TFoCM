@@ -2,7 +2,7 @@
 #include <vcl.h>
 class TForm2 : public TForm {
 __published:
-    void __fastcall FormCreate(TObject*);
+    void __fastcall FormCreate(TObject *Sender);
 private:
     TListBox *rows;
     TEdit *query;

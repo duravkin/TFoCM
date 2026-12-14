@@ -32,7 +32,7 @@ static void button(TPanel *p,int y,UnicodeString text,TNotifyEvent click){
     b->SetBounds(20,y,232,33); b->Caption=text; b->OnClick=click;
 }
 static const int sizes[]={1,5,20,50};
-void __fastcall TFormMesh::FormCreate(TObject*){
+void __fastcall TFormMesh::FormCreate(TObject *Sender){
     Caption=L"StarMesh   /   Окрестность Солнца";
     Constraints->MinHeight=690; Constraints->MinWidth=860;
     TPanel *p=new TPanel(this); p->Parent=this;

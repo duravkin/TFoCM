@@ -79,7 +79,7 @@ static TButton *buttonAt(TPanel *panel,int y,UnicodeString text,TNotifyEvent cli
     b->SetBounds(16,y,212,34); b->Caption=text; b->OnClick=click;
     return b;
 }
-void __fastcall TFormViewerHYG::FormCreate(TObject*) {
+void __fastcall TFormViewerHYG::FormCreate(TObject *Sender) {
     Caption=L"HygViewer  •  Движение звёзд в окрестности Солнца";
     Constraints->MinHeight=730; Constraints->MinWidth=860;
     readCatalog();
@@ -132,7 +132,8 @@ void TFormViewerHYG::renderStars() {
         points[i]->Positions->Clear(); points[i]->Colors->Clear();
     }
     int count=0;
-    for(const Star &s:stars) {
+    for(size_t i=0; i<stars.size(); ++i) {
+        const Star &s=stars[i];
         double x=s.p[0]+years*s.v[0], y=s.p[1]+years*s.v[1], z=s.p[2]+years*s.v[2];
         if(fabs(x)>500 || fabs(y)>500 || fabs(z)>500) continue;
         TGLPoints *group=points[s.id==0?2:s.absMag<1?1:0];

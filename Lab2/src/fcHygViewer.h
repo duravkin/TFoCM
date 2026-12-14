@@ -13,7 +13,7 @@ struct Star {
 };
 class TFormViewerHYG : public TForm {
 __published:
-    void __fastcall FormCreate(TObject*);
+    void __fastcall FormCreate(TObject *Sender);
 private:
     std::vector<Star> stars;
     TGLSceneViewer *viewer;
