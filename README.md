@@ -10,6 +10,7 @@
 | 2 | [Точечная модель звёздного каталога HYG в динамике](Lab2/README.md) | [HygViewer](Lab2/HygViewer.cbproj) | C++Builder 12, VCL, GLScene |
 | 3 | [Сетки тетраэдров Делоне и полиэдров Вороного](Lab3/README.md) | [StarMesh](Lab3/StarMesh.cbproj) | C++Builder 12, VCL, GLScene |
 | 4 | [Сеточная модель звёзд окрестности Солнца](Lab4/README.md) | [StarCube](Lab4/StarCube.cbproj) | C++Builder 12, VCL, GLScene |
+| 5 | [Моделирование физических взаимодействий пространственных объектов](Lab5/README.md) | [NewtonSandbox](Lab5/NewtonSandbox.cbproj) | C++Builder 12, Newton Dynamics 4.00, OpenGL |
 
 ## Как устроен репозиторий
 
