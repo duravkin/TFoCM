@@ -15,6 +15,20 @@ git clone https://github.com/glscene/newton-dynamics.git ..\..\glscene_rep\newto
 git -C ..\..\glscene_rep\newton-dynamics checkout a9c460c3509c935e65c5b1196b955d56627c3ffa
 ```
 
+### Если Newton Dynamics уже скачан
+
+Исходники Newton в репозиторий TFoCM не входят. По умолчанию [build.py](build.py) ищет их в `../../glscene_rep/newton-dynamics/newton-4.00` относительно каталога `Lab5`. Если исходники лежат в другом месте, замените в начале скрипта строку `src = ...` на абсолютный путь к своей папке `newton-4.00`. Например:
+
+```python
+src = P('C:/Users/Lenovo/Downloads/Labs_3/glscene_rep/newton-dynamics/newton-4.00')
+```
+
+Для пути с обратными косыми чертами используйте сырую строку, например `src = P(r'D:\Newton\newton-dynamics\newton-4.00')`.
+
+- **Обязательно сохраните `P(...)`.** В скрипте `P` обозначает `pathlib.Path`. Если присвоить `src` обычную строку, выражение `src / 'sdk'` вызовет `TypeError`.
+- При `FileNotFoundError: [WinError 3]` проверьте, что внутри указанной папки есть `sdk`, `applications/ndSandbox`, `applications/media` и `thirdParty`. Сам скрипт добавляет `sdk` к пути.
+- Если вы сменили исходники или предыдущая сборка прервалась, закройте Sandbox и переименуйте папку `Lab5/build`, если она есть. Затем из `Lab5` выполните `.\Build.cmd` и после успешной сборки — `.\Run.cmd`.
+
 ## Сборка и запуск
 
 1. Откройте NewtonSandbox.cbproj в RAD Studio 12. Выберите Windows 32-bit, Debug и Run Without Debugging (Ctrl+Shift+F9). Перед компиляцией IDE вызывает Build.cmd. Дождитесь сборки 143 модулей библиотеки и 157 модулей приложения с зависимостями.
